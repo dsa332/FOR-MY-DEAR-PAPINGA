@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise ✿ෆ╹ .̮ ╹ෆ</title>
+<style>
+  body { text-align:center; font-family:'Comic Sans MS', sans-serif; background:#fff0f5; padding-top:30px; }
+  img { max-width:300px; border-radius:20px; margin-bottom:20px; box-shadow:0 4px 15px rgba(255,182,193,0.5); }
+  .screen { display:none; margin-top:20px; }
+  button { padding:12px 25px; font-size:16px; margin:10px; cursor:pointer; border:none; border-radius:15px; background:#ffb6c1; color:white; transition:0.3s; box-shadow:0 4px 10px rgba(255,182,193,0.4); position:relative; animation: float 2s infinite ease-in-out; }
+  button:hover { background:#ff69b4; transform:scale(1.1) rotate(-2deg); box-shadow:0 6px 15px rgba(255,182,193,0.6); }
+  @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-6px); } 100% { transform: translateY(0px); } }
+  #fastBtn { animation: jumpGlow 1s infinite alternate; }
+  @keyframes jumpGlow { 0% { transform: translateY(0px) scale(1); box-shadow:0 4px 10px rgba(255,182,193,0.4); } 50% { transform: translateY(-8px) scale(1.05); box-shadow:0 6px 15px rgba(255,105,180,0.6); } 100% { transform: translateY(0px) scale(1); box-shadow:0 4px 10px rgba(255,182,193,0.4); } }
+  p { line-height:1.5; font-size:16px; color:#333; text-align:left; display:inline-block; max-width:90%; }
+  h1 { font-size:22px; color:#ff69b4; }
+</style>
+</head>
+<body>
+
+<!-- Вступление -->
+<div id="intro" class="screen">
+  <h1>ෆ╹ .̮ ╹ෆ Are you ready? ✿</h1>
+  <button onclick="introYes()">Yes</button>
+  <button onclick="introNo1()">No</button>
+</div>
+
+<div id="no1" class="screen">
+  <h1>aww click yes pls ✿ෆ╹ .̮ ╹ෆ</h1>
+  <button onclick="introYes()">Yes</button>
+  <button onclick="introNo2()">No</button>
+</div>
+
+<div id="no2" class="screen">
+  <h1>Click yes or ur house in MC will explode with creeper 💣✿</h1>
+  <button onclick="introYes()">Yes</button>
+</div>
+
+<!-- Be Ready -->
+<div id="ready" class="screen">
+  <h1>Be ready ✿ෆ╹ .̮ ╹ෆ</h1>
+  <button onclick="readyYes()">I am</button>
+</div>
+
+<div id="readyNoScreen" class="screen">
+  <h1>You're not lol ✿</h1>
+  <button id="fastBtn" onclick="startCongrats()">I AM BE FASTER BITCH</button>
+</div>
+
+<!-- Поздравление шаги -->
+<div id="step1" class="screen">
+  <img src="https://i.postimg.cc/yDDM5pd1/yourphoto.jpg" alt="Birthday Photo">
+  <p>໒꒰ྀི๑ᵔ ᵕ ᵔ๑꒱ྀི❀ Happy birthday dear Inga. I wish you the very best and all the good things.</p>
+  <button onclick="nextStep(2)">Next</button>
+</div>
+
+<div id="step2" class="screen">
+  <p>Even though we only met in August and talk just online, I'm so glad fate brought us together because every chat with you brings me joy and warmth.</p>
+  <button onclick="nextStep(3)">Next</button>
+</div>
+
+<div id="step3" class="screen">
+  <p>It's easy to share thoughts with you, laugh at jokes and just be myself, and I really appreciate that a lot. You know how to support and listen even through the screen, and that means so much to me.</p>
+  <button onclick="nextStep(4)">Next</button>
+</div>
+
+<div id="step4" class="screen">
+  <p>On your 15th birthday I wish you huge happiness, bright experiences, and may each new day bring something amazing and joyful. May your dreams come true, even the boldest ones, and may there always be people around who appreciate you as much as I value our friendship.</p>
+  <button onclick="nextStep(5)">Next</button>
+</div>
+
+<div id="step5" class="screen">
+  <p>I hope ahead we have many more funny, warm, and memorable moments together, may our friendship grow and stay strong despite the miles between us, and may your life be full of light, smiles, and incredible discoveries. I'm happy I can wish you today and say that you are a special and wonderful friend. ╰(⸝⸝⸝´꒳`⸝⸝⸝)╯❣✩*:.˶˃ ᵕ ˂˵ .:*✩❣</p>
+</div>
+
+<!-- No / Close screen with sad kitten -->
+<div id="closeScreen" class="screen">
+  <img src="https://i.pinimg.com/736x/2f/67/2f672e8dd2b39c29b71443c234aa9423.jpg" alt="Sad Kitten">
+  <p>No worries 😿</p>
+  <button onclick="showScreen('intro')">Back</button>
+</div>
+<!-- Are you sure screen with question kitten -->
+<div id="areYouSureScreen" class="screen">
+  <img src="https://i.pinimg.com/736x/1b/54/a5/1b54a5fb9e5717ef1081009f92c978a1.jpg" alt="Question Kitten">
+  <p>Are you sure?</p>
+  <button onclick="showScreen('intro')">Yes</button>
+  <button onclick="showScreen('closeScreen')">No</button>
+</div>
+
+<script>
+function showScreen(id) {
+  const screens = document.querySelectorAll('.screen');
+  screens.forEach(s => s.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+}
+
+// Вступление
+function introYes() { showScreen('ready'); }
+function introNo1() { showScreen('no1'); }
+function introNo2() { showScreen('no2'); }
+
+// Be ready
+function readyYes() { showScreen('readyNoScreen'); }
+
+// Начало поздравления
+function startCongrats() { showScreen('step1'); }
+
+// Пошаговое поздравление
+function nextStep(n) { showScreen('step'+n); }
+
+// Показываем первый экран
+showScreen('intro');
+</script>
+
+</body>
+</html>
